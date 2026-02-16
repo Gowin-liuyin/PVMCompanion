@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "ScholarVocab",
+  "version": "1.0.0",
+  "id": "scholarvocab@yourdomain.com",
+  "description": "Dynamic vocabulary builder for researchers with Ebbinghaus review.",
+  "author": "ScholarVocab",
+  "applications": {
+    "zotero": {
+      "id": "scholarvocab@yourdomain.com",
+      "updateURL": "https://github.com/Gowin-liuyin/PVMCompanion/releases/latest/download/update.json",
+      "strict_min_version": "6.99",
+      "strict_max_version": "7.*"
+    }
+  },
+  "content_scripts": [
+    {
+      "js": ["content.js"],
+      "matches": ["zotero://*/*"]
+    }
+  ],
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "http://localhost:3000/*"
+  ]
+}

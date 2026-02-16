@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Word {
+  id            String   @id @default(cuid())
+  original      String   // 原始单词或短语
+  translation   String   // 翻译
+  context       String?  // 选中的上下文句子（可选）
+  createdAt     DateTime @default(now())
+  
+  // 艾宾浩斯复习算法相关字段
+  nextReviewAt  DateTime @default(now()) // 下一次复习的时间
+  interval      Int      @default(0)     // 当前复习间隔（天）
+  repetitions   Int      @default(0)     // 已复习次数
+  easiness      Float    @default(2.5)   // 轻松因子 (SM-2 算法常项)
+  status        String   @default("NEW") // NEW, LEARNING, REVIEWING, MASTERED
+}

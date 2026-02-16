@@ -1,0 +1,20 @@
+# Dependencies
+node_modules
+.next
+out
+build
+
+# Database
+web-app/prisma/dev.db
+web-app/prisma/dev.db-journal
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# OS
+.DS_Store
+Thumbs.db
